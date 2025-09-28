@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shianne Durdin — Vision Impairment Support Coach</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accessible, high-contrast website for blind and low vision users. Screen-reader friendly (JAWS, NVDA, VoiceOver). Programs in braille, screen readers, iPhone/iPad VoiceOver, and life skills.">
+  <style>
+    /* High-contrast, readable defaults */
+    :root { --base-font-size: 20px; --max-font-size: 48px; }
+    html { font-size: var(--base-font-size); }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #000;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+    header, main, footer {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    header {
+      border-bottom: 4px solid #000;
+    }
+
+    /* Font size controls */
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .controls button {
+      font-size: 1rem;
+      border: 2px solid #000;
+      background: #fff;
+      color: #000;
+      padding: 0.4rem 0.7rem;
+      cursor: pointer;
+    }
+    .controls button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+    .controls .status {
+      margin-left: 0.5rem;
+      padding: 0.2rem 0.4rem;
+      border: 1px dashed #000;
+    }
+
+    /* Headings and layout */
+    h1, h2, h3 { margin-top: 1.2rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    p, li { max-width: 75ch; }
+
+    /* Logo figure */
+    figure { margin: 1rem 0; }
+    figcaption { font-weight: bold; margin-top: 0.5rem; }
+
+    /* Programs list */
+    .programs-list { list-style: none; padding-left: 0; }
+    .programs-list li { margin-bottom: 1rem; }
+
+    /* Form */
+    form {
+      border: 3px solid #000;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    fieldset { border: 2px solid #000; margin: 1rem 0; padding: 1rem; }
+    legend { font-weight: bold; }
+    label { display: block; margin: 0.5rem 0 0.2rem 0; }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      max-width: 30rem;
+      padding: 0.5rem;
+      border: 2px solid #000;
+      background: #fff;
+      color: #000;
+      font-size: 1rem;
+    }
+    .options-list { margin-top: 0.5rem; }
+    .options-list label { display: block; margin: 0.4rem 0; }
+    button[type="submit"] {
+      border: 3px solid #000;
+      background: #fff;
+      color: #000;
+      padding: 0.6rem 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button[type="submit"]:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+
+    /* Messages */
+    .visually-hidden {
+      position: absolute !important;
+      height: 1px; width: 1px;
+      overflow: hidden; clip: rect(1px,1px,1px,1px);
+      white-space: nowrap;
+    }
+    .notice {
+      border: 3px solid #000;
+      padding: 1rem;
+      margin: 1rem 0;
+      background: #f5f5f5;
+      color: #000;
+    }
+
+    footer {
+      border-top: 4px solid #000;
+      margin-top: 2rem;
+    }
+
+    /* Strong focus visibility */
+    a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #000;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header role="banner">
+    <div class="controls" aria-label="Display controls" role="group">
+      <button type="button" id="decreaseFont" aria-describedby="fontStatus">A−</button>
+      <button type="button" id="increaseFont" aria-describedby="fontStatus">A+</button>
+      <button type="button" id="resetFont" aria-describedby="fontStatus">Reset</button>
+      <span class="status" id="fontStatus" aria-live="polite">Current font size: 20px (max 48px)</span>
+    </div>
+
+    <h1>Shianne Durdin</h1>
+
+    <!-- Inline high-contrast logo with accessible description -->
+    <figure aria-labelledby="logoTitle logoDesc">
+      <svg xmlns="http://www.w3.org/2000/svg" width="220" height="110" viewBox="0 0 220 110" role="img" aria-labelledby="logoTitle logoDesc">
+        <title id="logoTitle">Business Logo</title>
+        <desc id="logoDesc">
+          A bold, high-contrast black outline of an eye with a solid black pupil in the center.
+          Below the eye, the slogan reads: “Blindness Is A Different Kind of Vision”.
+        </desc>
+        <!-- Eye outline -->
+        <ellipse cx="110" cy="55" rx="90" ry="40" fill="none" stroke="#000" stroke-width="6"/>
+        <!-- Pupil -->
+        <circle cx="110" cy="55" r="14" fill="#000"/>
+        <!-- Slogan text (vector) -->
+        <text x="110" y="100" font-size="12" text-anchor="middle" fill="#000" font-family="Arial, Helvetica, sans-serif">
+          Blindness Is A Different Kind of Vision
+        </text>
+      </svg>
+      <figcaption>Logo: eye symbol with the words “Blindness Is A Different Kind of Vision”.</figcaption>
+    </figure>
+  </header>
+
+  <main id="main" role="main">
+    <section aria-labelledby="desc-heading">
+      <h2 id="desc-heading">Description</h2>
+      <p>
+        As a child, I was fortunate to have attended a blind school where I received support in various aspects of my life such as assistive technology, braille courses and adaptive sports, however, I always lacked the comfort of having people I could talk to, who had the lived experience of a blind or low vision individual. And that is why as a support coach for the vision impaired, I not only offer personalised braille and screen reader training, tailored advice on pathways for the future, and strategies for a more independent daily life, I also offer mentorship. A space of understanding. A place where each and every one of my clients feels heard and validated. Because while blindness might mean lack of sight, it does not mean lack of vision.
+      </p>
+      <p><strong>Online platform Zoom will be used for all appointments and programs.</strong></p>
+    </section>
+
+    <section aria-labelledby="programs-heading">
+      <h2 id="programs-heading">Programs</h2>
+      <ul class="programs-list">
+        <li>
+          <h3>6 week introduction to navigating a computer using JAWS</h3>
+          <p>
+            This one-on-one online program provides weekly 45 minute sessions and costs a total of <strong>AUD $280</strong> due before the beginning of the second session.
+            The program involves navigating File Explorer and Word documents, connecting to internet and Bluetooth devices, configuring settings, accessing the internet via Google Chrome, various JAWS-specific shortcuts, as well as anything the client would like to learn.
+          </p>
+        </li>
+        <li>
+          <h3>6 week introduction to using iPad and iPhone with VoiceOver</h3>
+          <p>
+            This one-on-one online program provides weekly 45 minute sessions for a total cost of <strong>AUD $300</strong> due before the beginning of the second session.
+            The program explores sending messages, making calls, sending emails, opening and replying to emails and messages, configuring settings, navigating websites and well-known apps, adding image descriptions to social media posts, navigating and exporting Pages documents, as well as anything the client would like to learn.
+          </p>
+        </li>
+        <li>
+          <h3>8 week Exploring Pathways program</h3>
+          <p>
+            This one-on-one online program involves daily living skills, goal setting and emotional support. The first session will explore your current, short term and long term goals as an individual with blindness or low vision, and every appointment will begin with a check-in of what you feel you need for that session. The program provides weekly 45 minute sessions for a cost of <strong>AUD $300</strong> due by the beginning of the third session.
+          </p>
+        </li>
+        <li>
+          <h3>4 week introduction to Basic Braille</h3>
+          <p>
+            This one-on-one online program provides weekly 45 minute sessions for a cost of <strong>AUD $200</strong> due before the beginning of the second session. It explores the braille alphabet, as well as some maths symbols, and anything else the client would like to learn. <strong>Please note:</strong> braille paper and a braille machine is required for this program. Additional learning resources will be sent via post.
+          </p>
+        </li>
+      </ul>
+      <p><strong>Note:</strong> Every program can be modified to meet the needs of the client. Should you choose, you can also book individual sessions separate to any of these programs.</p>
+    </section>
+
+    <section aria-labelledby="register-heading">
+      <h2 id="register-heading">Register for a Program</h2>
+
+      <div id="formMessage" class="notice" role="status" aria-live="polite" style="display:none;"></div>
+
+      <form id="programForm" novalidate>
+        <fieldset>
+          <legend>Your Details</legend>
+          <label for="firstName">First Name</label>
+          <input id="firstName" name="firstName" type="text" autocomplete="given-name" required aria-required="true">
+
+          <label for="lastName">Last Name</label>
+          <input id="lastName" name="lastName" type="text" autocomplete="family-name" required aria-required="true">
+
+          <label for="email">Email Address <span aria-hidden="true">(if you are under 16, please provide a parent or guardian email)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true">
+        </fieldset>
+
+        <fieldset>
+          <legend>Which program are you registering for?</legend>
+          <div class="options-list">
+            <label><input type="checkbox" name="program" value="exploring-pathways"> 8 week Exploring Pathways program</label>
+            <label><input type="checkbox" name="program" value="jaws-computer"> 6 week introduction to Navigating Your Computir with JAWS program</label>
+            <label><input type="checkbox" name="program" value="voiceover-ios"> 6 week Introduction to Voice Over on iPad and iPhone program</label>
+            <label><input type="checkbox" name="program" value="braille"> 4 week Introduction to Braille program</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Which option works best for you? (All times are Australian Central Standard Time.)</legend>
+          <div class="options-list"> <label><input type="checkbox" name="times" value="mon"> Monday: between 4 PM and 8 PM</label>
+            <label><input type="checkbox" name="times" value="wed"> Wednesday: between 4 PM and 7 PM</label>
+            <label><input type="checkbox" name="times" value="thu"> Thursday: between 4 PM and 8:30 PM</label>
+            <label><input type="checkbox" name="times" value="fri"> Friday: between 4 PM and 6:30 PM</label>
+            <label><input type="checkbox" name="times" value="sat"> Saturday: between 4 PM–8 PM</label>
+            <label><input type="checkbox" name="times" value="sun"> Sunday: between 10 AM and 5 PM</label>
+          </div>
+        </fieldset>
+
+        <button type="submit">Submit Registration</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="individual-heading">
+      <h2 id="individual-heading">If You Book an Individual Session</h2>
+      <p><strong>Note:</strong> The information in this heading only applies if you are booking an individual session, separate from the programs listed above.</p>
+      <p>Each appointment will vary from between 30 minutes to 1 hour, depending on your preference.</p>
+      <p>Every appointment will begin with a check-in of how you've been and what you feel you need from the session. Online communication platform Zoom will be used, and parents are more than welcome to be a part of these sessions.</p>
+      <p>Individual sessions typically cost <strong>AUD $25</strong> for 30 minutes, <strong>AUD $35</strong> for 45 minutes and <strong>AUD $45</strong> for 1 hour, however costing is flexible. Invoices will be written and sent after each session.</p>
+      <p>To register for an individual session, please email me at <a href="mailto:shianne.blvcoach@gmail.com">shianne.blvcoach@gmail.com</a>.</p>
+    </section>
+
+    <section aria-labelledby="availability-heading">
+      <h2 id="availability-heading">Availability and Hours</h2>
+      <ul>
+        <li>Monday: Available from 4 PM–8 PM</li> <li>Tuesday: Unavailable.</li>
+        <li>Wednesday: Available from 4 PM–7 PM.</li>
+        <li>Thursday: Available from 4 PM–8:30 PM.</li>
+        <li>Friday: Available from 4 PM–6:30 PM.</li>
+        <li>Saturday: Available from 4 PM–8 PM.</li>
+        <li>Sunday: Available from 10 AM–5 PM.</li>
+      </ul>
+      <p>All times listed above are relevant to Australian Central Standard time.</p>
+    </section>
+
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in Contact</h2>
+      <p>If you have any feedback or inquiries please don't hesitate to email <a href="mailto:shianne.blvcoach@gmail.com">shianne.blvcoach@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p><strong>Disclaimer:</strong> I do not currently hold any psychology, youth work or counselling qualifications. I am someone who seeks to share knowledge and independence tips with the next generation of people who are blind or have low vision through personal experience.</p>
+  </footer>
+
+  <script>
+    (function () {
+      // Font size controls (max 48px)
+      var root = document.documentElement;
+      var status = document.getElementById('fontStatus');
+      function currentPx() {
+        var cs = getComputedStyle(document.documentElement).fontSize;
+        return Math.round(parseFloat(cs));
+      }
+      function announce() {
+        if (status) status.textContent = "Current font size: " + currentPx() + "px (max 48px)";
+      }
+      function setSize(px) {
+        var clamped = Math.max(16, Math.min(px, 48)); // keep sensible min 16px, max 48px
+        root.style.setProperty('--base-font-size', clamped + 'px');
+        root.style.fontSize = clamped + 'px';
+        announce();
+      }
+      document.getElementById('increaseFont').addEventListener('click', function () {
+        setSize(currentPx() + 2);
+      });
+      document.getElementById('decreaseFont').addEventListener('click', function () {
+        setSize(currentPx() - 2); });
+      document.getElementById('resetFont').addEventListener('click', function () {
+        setSize(20);
+      });
+      announce();
+
+      // Accessible form handling: show confirmation message on submit.
+      var form = document.getElementById('programForm');
+      var message = document.getElementById('formMessage');
+
+      function hasAtLeastOneProgramChecked() {
+        var boxes = form.querySelectorAll('input[name="program"]');
+        for (var i = 0; i < boxes.length; i++) {
+          if (boxes[i].checked) return true;
+        }
+        return false;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Simple client-side checks for required fields
+        var first = document.getElementById('firstName');
+        var last = document.getElementById('lastName');
+        var email = document.getElementById('email');
+
+        var problems = [];
+
+        if (!first.value.trim()) problems.push("First Name is required.");
+        if (!last.value.trim()) problems.push("Last Name is required.");
+        if (!email.value.trim()) problems.push("Email Address is required.");
+        if (!hasAtLeastOneProgramChecked()) problems.push("Please select at least one program.");
+
+        if
